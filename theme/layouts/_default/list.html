@@ -1,0 +1,9 @@
+{{ define "main" }}
+<section id="top" class="sheet wide">
+  <div class="sectionline"><a href="{{ "/" | relURL }}">Datebook</a><span class="status">Archive</span></div>
+  <h1>{{ .Title | default "Archive" }}</h1>
+  {{ range .Pages.ByDate.Reverse }}
+    <div class="fileline"><a href="{{ .RelPermalink }}">{{ .Title | default (.Date.Format "January 2, 2006") }}</a><time class="small">{{ .Date.Format "Jan 2, 2006" }}</time></div>
+  {{ else }}<p>Nothing filed yet.</p>{{ end }}
+</section>
+{{ end }}
